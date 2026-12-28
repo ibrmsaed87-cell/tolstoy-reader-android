@@ -46,7 +46,7 @@ jobs:
 
       - name: Test reader JSON and build signed release AAB
         run: |
-          gradle clean testReleaseUnitTest --tests "com.spinel.tolstoyreader.ReaderSchemaTest" --tests "com.spinel.tolstoyreader.ExampleUnitTest" bundleRelease --stacktrace
+          gradle -Pandroid.onlyEnableUnitTestForTheTestedBuildType=false clean testReleaseUnitTest --tests "com.spinel.tolstoyreader.ReaderSchemaTest" --tests "com.spinel.tolstoyreader.ExampleUnitTest" bundleRelease --stacktrace
 
       - name: Verify signature, test results and R8 metrics
         run: |
